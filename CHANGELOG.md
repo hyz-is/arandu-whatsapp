@@ -1,5 +1,16 @@
 # Release Notes
 
+## v0.8.4 - 2026-12-26
+
+### Fixed
+- WhatsApp refused the client version WhatsMeow sent (2.3000.1046691727,
+  "Client outdated (405)") from 25/12/2026, and an instance could not connect
+  or restore its session. WhatsMeow 2026-12-22 sends 2.3000.1060380832.
+- The webhook coverage matrix knows the six event types that WhatsMeow
+  version added: `FBCallEvent`, `NewsletterMilestone`, `ScheduledMessagePost`
+  and `ScheduledMessageReveal` reach the safe fallback log; `PairCodeRefresh`
+  and `RotateADVSecret` are never sent as webhook.
+
 ## v0.8.3 - 2026-11-22
 
 ### Added

@@ -13,7 +13,7 @@ import (
 	dbtypes "github.com/hyz-is/arandu-whatsapp/internal/database/types"
 )
 
-const auditedWhatsmeowVersion = "v0.0.0-20260904121843-28bfe537ea6a"
+const auditedWhatsmeowVersion = "v0.0.0-20261222190848-64f7de68a738"
 
 func TestWhatsmeowVersionForWebhookCoverage(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", "go.mod"))
@@ -47,7 +47,7 @@ type eventCoverageEntry struct {
 
 func TestWebhookEventCoverage(t *testing.T) {
 	known := knownWhatsmeowEventTypes()
-	if len(known) != 74 {
+	if len(known) != 80 {
 		t.Fatalf("unexpected whatsmeow event type count: %d", len(known))
 	}
 	seen := map[string]struct{}{}
@@ -130,6 +130,7 @@ func knownWhatsmeowEventTypes() []string {
 		"DeleteChat",
 		"DeleteForMe",
 		"Disconnected",
+		"FBCallEvent",
 		"FBMessage",
 		"GroupInfo",
 		"HistorySync",
@@ -152,10 +153,12 @@ func knownWhatsmeowEventTypes() []string {
 		"NewsletterLeave",
 		"NewsletterLiveUpdate",
 		"NewsletterMessageMeta",
+		"NewsletterMilestone",
 		"NewsletterMuteChange",
 		"NotifyAccountReachoutTimelock",
 		"OfflineSyncCompleted",
 		"OfflineSyncPreview",
+		"PairCodeRefresh",
 		"PairError",
 		"PairPasskeyConfirmation",
 		"PairPasskeyError",
@@ -170,6 +173,9 @@ func knownWhatsmeowEventTypes() []string {
 		"QR",
 		"QRScannedWithoutMultidevice",
 		"Receipt",
+		"RotateADVSecret",
+		"ScheduledMessagePost",
+		"ScheduledMessageReveal",
 		"Star",
 		"StreamError",
 		"StreamReplaced",
@@ -258,5 +264,11 @@ func webhookCoverageMatrix() []eventCoverageEntry {
 		{"UnknownCallEvent", "registerEventHandlers", dbtypes.WebhookEventCallUpsert, coverageCovered, ""},
 		{"UserAbout", "registerEventHandlers", dbtypes.WebhookEventUserAboutUpdated, coverageCovered, ""},
 		{"UserStatusMute", "registerEventHandlers", dbtypes.WebhookEventSettingsUpdated, coverageCovered, ""},
+		{"FBCallEvent", "fallback log", "", coverageHandledWithoutWebhook, "call events of Facebook-bridged chats; the call webhook covers WhatsApp calls, and the safe fallback logs the concrete type"},
+		{"NewsletterMilestone", "fallback log", "", coverageHandledWithoutWebhook, "a newsletter's milestone notice is not part of the newsletter webhook contract; the safe fallback logs the concrete type"},
+		{"PairCodeRefresh", "fallback log", "", coverageIntentionallyIgnored, "a refreshed phone-number pairing code is interactive pairing data and is not sent as webhook"},
+		{"RotateADVSecret", "fallback log", "", coverageIntentionallyIgnored, "device secret rotation is handled inside whatsmeow and carries key material that is never serialized"},
+		{"ScheduledMessagePost", "fallback log", "", coverageHandledWithoutWebhook, "scheduled group messages have no webhook event yet; the safe fallback logs the concrete type"},
+		{"ScheduledMessageReveal", "fallback log", "", coverageHandledWithoutWebhook, "scheduled group messages have no webhook event yet; the safe fallback logs the concrete type"},
 	}
 }
