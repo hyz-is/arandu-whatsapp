@@ -1,5 +1,9 @@
 # Release Notes
 
+## [v0.8.5](https://github.com/hyz-is/arandu-whatsapp/compare/v0.8.3...v0.8.5) - 2027-01-01
+
+**Full Changelog**: https://github.com/hyz-is/arandu-whatsapp/compare/v0.8.3...v0.8.5
+
 ## v0.8.5 - 2027-01-01
 
 ### Fixed
