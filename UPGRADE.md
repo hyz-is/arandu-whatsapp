@@ -8,6 +8,21 @@ every one of them would be a changelog nobody reads to find the two lines that
 matter.
 
 
+## v0.8.5 -- WhatsMeow 2026-12-22
+
+No exported symbol changed, and no code needs to change. WhatsApp refuses
+the client version sent by the WhatsMeow that v0.8.3 requires (2026-09-04) with
+"Client outdated (405)". Upgrade with:
+
+```bash
+go get github.com/hyz-is/arandu-whatsapp@v0.8.5
+```
+
+An application that names `go.mau.fi/whatsmeow` in its own `go.mod` is moved to
+`v0.0.0-20261222190848-64f7de68a738` by the same command. The 405 does not
+delete the stored session: a paired instance is restored when the application
+starts, unless its owner unlinked the device in the meantime.
+
 ## v0.8.1 -- Start boots without the schema
 
 `Start` returned an error, and stopped the application, when the WhatsMeow store
